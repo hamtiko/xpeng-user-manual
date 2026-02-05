@@ -332,6 +332,11 @@ export default function App() {
     () => normalizeContent(selectedPage?.content || ""),
     [selectedPage]
   );
+  const contentLanguage = useMemo(() => {
+    const content = `${selectedPage?.title || ""} ${selectedPage?.content || ""}`;
+    const hasChinese = /[\u4e00-\u9fff]/.test(content);
+    return hasChinese ? "zh-CN" : "en";
+  }, [selectedPage]);
   const childIds = useMemo(() => {
     if (!index || selectedId === null) return EMPTY_ARRAY;
     return index.children.get(selectedId) || EMPTY_ARRAY;
@@ -401,6 +406,13 @@ export default function App() {
       clearTimeout(timeout);
     };
   }, [selectedId, cleanedContent, scrollToTop]);
+
+  useEffect(() => {
+    if (typeof document === "undefined") return;
+    document.documentElement.lang = contentLanguage;
+    const meta = document.getElementById("page-language");
+    if (meta) meta.setAttribute("content", contentLanguage);
+  }, [contentLanguage]);
 
   const pageCount = pageList.length || 0;
 
@@ -528,6 +540,8 @@ export default function App() {
                   <div
                     className="content-body"
                     onClick={handleContentClick}
+                    lang={contentLanguage}
+                    translate="yes"
                     dangerouslySetInnerHTML={{ __html: cleanedContent }}
                   />
                 ) : childIds.length === 0 ? (
