@@ -1,0 +1,13 @@
+.DS_Store
+node_modules
+.dist
+vite.config.js.timestamp-*
+.env
+.env.*
+*.log
+
+# build output
+/dist
+
+# root manual source file (kept local)
+/data.json
