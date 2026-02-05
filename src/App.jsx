@@ -335,7 +335,8 @@ export default function App() {
   const contentLanguage = useMemo(() => {
     const content = `${selectedPage?.title || ""} ${selectedPage?.content || ""}`;
     const hasChinese = /[\u4e00-\u9fff]/.test(content);
-    return hasChinese ? "zh-CN" : "en";
+    // Default to Chinese until we have real English content.
+    return hasChinese ? "zh-Hans" : "zh-Hans";
   }, [selectedPage]);
   const childIds = useMemo(() => {
     if (!index || selectedId === null) return EMPTY_ARRAY;
@@ -410,6 +411,7 @@ export default function App() {
   useEffect(() => {
     if (typeof document === "undefined") return;
     document.documentElement.lang = contentLanguage;
+    if (document.body) document.body.lang = contentLanguage;
     const meta = document.getElementById("page-language");
     if (meta) meta.setAttribute("content", contentLanguage);
   }, [contentLanguage]);
