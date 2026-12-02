@@ -61,9 +61,16 @@ function jsonpUrl(value) {
 }
 
 async function request(fetchImpl, url, options = {}) {
-  const response = await fetchImpl(url, {
-    ...options, redirect: 'error', signal: AbortSignal.timeout(60_000),
-  });
+  let response;
+  try {
+    response = await fetchImpl(url, {
+      ...options, redirect: 'error', signal: AbortSignal.timeout(60_000),
+    });
+  } catch (error) {
+    const code = error.cause?.code || error.code || error.name;
+    const safeCode = /^[A-Za-z0-9_]+$/.test(String(code)) ? code : 'UNKNOWN';
+    throw new Error(`Could not connect to ${new URL(url).hostname} (${safeCode}).`);
+  }
   if (!response.ok) {
     throw new Error(`XPeng request failed (HTTP ${response.status}). Check API access and refresh XPENG_API_HEADERS if authentication expired.`);
   }

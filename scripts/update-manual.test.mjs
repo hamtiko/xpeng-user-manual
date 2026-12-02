@@ -97,6 +97,12 @@ test('does not include header values or malformed API bodies in errors', async (
   await assert.rejects(downloadManual({
     env: {}, fetchImpl: async () => new Response('<html>private-response</html>'),
   }), error => !error.message.includes('private-response'));
+  await assert.rejects(downloadManual({
+    env: {}, fetchImpl: async () => {
+      throw new TypeError('private transport details', { cause: { code: 'UND_ERR_CONNECT_TIMEOUT' } });
+    },
+  }), error => /xservice.xiaopeng.com \(UND_ERR_CONNECT_TIMEOUT\)/.test(error.message) &&
+    !error.message.includes('private transport details'));
 });
 
 test('formatting/key-order-only changes leave the file byte-for-byte unchanged', async t => {
