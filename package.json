@@ -6,7 +6,9 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "update:manual": "node scripts/update-manual.mjs",
+    "test:manual-updates": "node --test scripts/update-manual.test.mjs"
   },
   "dependencies": {
     "react": "^18.3.1",
