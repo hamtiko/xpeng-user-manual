@@ -22,6 +22,10 @@ const profiles = [
   { name: 'Anonymous: basic JSON headers, empty UID', headers: new Headers(minimal), uid: '' },
   { name: 'Anonymous: app headers, empty UID', headers: new Headers(app), uid: '' },
   { name: 'Basic JSON headers plus UID in body only', headers: new Headers(minimal), uid },
+  { name: 'Basic JSON plus XP-Uid header, no auth tokens', headers: new Headers({ ...minimal, 'XP-Uid': uid }), uid },
+  { name: 'Core app identity plus XP-Uid header, no encryption or auth tokens', headers: new Headers({
+    ...minimal, 'XP-Brand': 'xiaopeng', 'XP-Appid': 'xp_xmart_ios', 'XP-Client-Type': '2', 'XP-Uid': uid,
+  }), uid },
   { name: 'Core app identity plus UID, no encryption flags or auth tokens', headers: new Headers({
     ...minimal, 'XP-Brand': 'xiaopeng', 'XP-Appid': 'xp_xmart_ios', 'XP-Client-Type': '2',
   }), uid },
