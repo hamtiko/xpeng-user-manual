@@ -1,9 +1,6 @@
 name: Check manual updates
 
 on:
-  schedule:
-    # Daily at 05:17 UTC / 09:17 Asia/Yerevan. GitHub may delay scheduled runs.
-    - cron: '17 5 * * *'
   workflow_dispatch:
 
 permissions:

@@ -20,9 +20,10 @@ The manual JSON lives at `public/data.json`. Update that file to refresh content
 
 ### Automatic update checks
 
-The **Check manual updates** GitHub Actions workflow checks manual ID `33` daily
-at 05:17 UTC (09:17 in Yerevan). It also supports **Run workflow** in the Actions tab.
-GitHub schedules run from the default branch and can be delayed.
+Automatic checks are currently paused. The **Check manual updates** GitHub Actions
+workflow checks manual ID `33` only when started with **Run workflow** in the
+Actions tab. To resume daily checks, restore a `schedule` trigger with cron
+`17 5 * * *` (05:17 UTC / 09:17 in Yerevan) on the default branch.
 
 The checker calls XPeng's `getJsonp` API, downloads the returned `data.url`, and
 parses the `search_results(...)` wrapper as JSON without executing it. It validates
