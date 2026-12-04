@@ -1,56 +1,23 @@
-name: Check manual updates
+name: Probe unsigned manual API
 
 on:
-  schedule:
-    # Daily at 05:17 UTC / 09:17 Asia/Yerevan. GitHub may delay scheduled runs.
-    - cron: '17 5 * * *'
   workflow_dispatch:
 
 permissions:
-  contents: write
-  pull-requests: write
-
-concurrency:
-  group: manual-updates
-  cancel-in-progress: false
+  contents: read
 
 jobs:
-  check:
+  probe:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-
       - uses: actions/setup-node@v4
         with:
           node-version: 24
-
-      - name: Test manual checker
-        run: npm run test:manual-updates
-
-      - name: Fetch and compare the latest manual
-        id: manual
+      - name: Test API without authentication
         env:
           XPENG_API_HEADERS: ${{ secrets.XPENG_API_HEADERS }}
-          XPENG_UID: ${{ secrets.XPENG_UID }}
-        run: node scripts/update-manual.mjs --summary "$RUNNER_TEMP/manual-update-summary.md"
-
-      - name: Install dependencies
-        if: steps.manual.outputs.changed == 'true'
-        run: npm ci
-
-      - name: Build with the updated manual
-        if: steps.manual.outputs.changed == 'true'
-        run: npm run build
-
-      - name: Open or update the manual PR
-        uses: peter-evans/create-pull-request@v7
-        with:
-          branch: automation/update-manual
-          delete-branch: true
-          add-paths: public/data.json
-          commit-message: 'chore: update XPeng manual data'
-          title: 'chore: update XPeng manual data'
-          body-path: ${{ runner.temp }}/manual-update-summary.md
+        run: node scripts/probe-unsigned-api.mjs
