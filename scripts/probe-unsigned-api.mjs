@@ -21,10 +21,14 @@ for (const name of [
 const profiles = [
   { name: 'Anonymous: basic JSON headers, empty UID', headers: new Headers(minimal), uid: '' },
   { name: 'Anonymous: app headers, empty UID', headers: new Headers(app), uid: '' },
+  { name: 'Basic JSON headers plus UID in body only', headers: new Headers(minimal), uid },
+  { name: 'Core app identity plus UID, no encryption flags or auth tokens', headers: new Headers({
+    ...minimal, 'XP-Brand': 'xiaopeng', 'XP-Appid': 'xp_xmart_ios', 'XP-Client-Type': '2',
+  }), uid },
   { name: 'App headers plus UID, no auth tokens', headers: new Headers(app), uid },
   { name: 'Captured app metadata, no auth tokens or cookies', headers: metadata, uid },
 ];
-if (uid) profiles[2].headers.set('XP-Uid', uid);
+if (uid) profiles.find(profile => profile.name === 'App headers plus UID, no auth tokens').headers.set('XP-Uid', uid);
 const checkedUrls = new Map();
 for (const profile of profiles) {
   for (const name of ['XP-Authorization', 'XP-Signature', 'XP-Nonce', 'Cookie', 'Authorization']) {
